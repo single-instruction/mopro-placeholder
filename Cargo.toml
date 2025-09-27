@@ -1,0 +1,31 @@
+
+[package]
+name = "mopro-placeholder"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["lib", "cdylib", "staticlib"]
+
+# Adapters for different proof systems
+[features]
+default = ["mopro-ffi/circom"]
+
+[dependencies]
+mopro-wasm = { git = "https://github.com/zkmopro/mopro.git", rev = "a0996e7cfa85352bdad6dc5de1335f41a50fb3fd"}
+mopro-ffi = { git = "https://github.com/zkmopro/mopro.git", features = ["circom"], rev = "a0996e7cfa85352bdad6dc5de1335f41a50fb3fd"}
+rust-witness = "0.1"
+uniffi = { version = "=0.29.0" }
+num-bigint = "0.4.0"
+thiserror = "2.0.12"
+# HALO2_DEPENDENCIES
+
+# NOIR_DEPENDENCIES
+
+[build-dependencies]
+mopro-ffi = { git = "https://github.com/zkmopro/mopro.git", features = ["circom"], rev = "a0996e7cfa85352bdad6dc5de1335f41a50fb3fd"}
+rust-witness = "0.1"
+uniffi = { version = "=0.29.0", features = ["build"] }
+
+
+
